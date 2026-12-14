@@ -1,17 +1,10 @@
 name: Hello World
 
-on: workflow_dispatch
+on: push
 
 jobs:
   hello-job:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, ubuntu-20.04]
-        images: [nginx, alpine]
-    runs-on: ${{ matrix.os }}
+    run-on: ubuntu-latest
     steps:
-      - name: Echo Docker Detail
-        run: docker info
-
-      - name: Run images on ${{ matrix.images }}
-        run: docker run ${{ matrix.images }}
+      - name: Echo text
+        run: echo "Hello, world!"
